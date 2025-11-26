@@ -1,0 +1,18 @@
+{
+  "redirects": [
+    { "source": "/index.html", "destination": "/home", "permanent": true },
+    { "source": "/withslist.html", "destination": "/whitelist", "permanent": true },
+    { "source": "/store.html", "destination": "/store", "permanent": true },
+    { "source": "/rules.html", "destination": "/rules", "permanent": true },
+    { "source": "/admin.html", "destination": "/Prestigeadmin", "permanent": true }
+    
+
+  ],
+  "rewrites": [
+    { "source": "/home", "destination": "/index.html" },
+    { "source": "/whitelist", "destination": "/withslist.html" },
+    { "source": "/store", "destination": "/store.html" },
+    { "source": "/admin", "destination": "/Prestigeadmin" },
+    { "source": "/rules", "destination": "/rules.html" }
+  ]
+}

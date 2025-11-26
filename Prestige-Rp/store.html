@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prestige RP — Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(20, 20, 20, 0.6);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navbar .brand img {
+      height: 50px;
+      border-radius: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: #ff6600;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ff8533;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #ff6600;
+    }
+
+    .discord {
+      width: 34px;
+      height: 34px;
+      background: url('https://cdn.worldvectorlogo.com/logos/discord-6.svg') center/contain no-repeat;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .discord:hover {
+      transform: scale(1.1);
+    }
+
+    /* VIP OFF MESSAGE (center) */
+    .vip-off-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 150px;
+    }
+
+    .vip-off {
+      font-size: 60px;
+      font-weight: 800;
+      color: #ff6600;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px #ff6600, 0 0 40px #ff8533;
+      animation: vipGlow 2s infinite alternate, vipBounce 1.5s infinite;
+      margin-bottom: 20px;
+    }
+
+    .vip-text {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ddd;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: textFade 2s ease-in-out infinite alternate;
+    }
+
+    .vip-text i {
+      color: #ff8533;
+      font-size: 22px;
+      animation: iconBounce 1.2s infinite;
+    }
+
+    @keyframes vipGlow {
+      0% { text-shadow: 0 0 20px #ff6600, 0 0 40px #ff8533; }
+      50% { text-shadow: 0 0 40px #ff6600, 0 0 60px #ff8533; }
+      100% { text-shadow: 0 0 20px #ff6600, 0 0 40px #ff8533; }
+    }
+
+    @keyframes vipBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes textFade {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img class="logo-p" src="96eEKEAAAABklEQVQDAFS328TM2QFzAAAAAElFTkSuQmCC.webp" alt="">
+    </div>
+    <nav class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="rules.html"><i class="fas fa-book"></i> Rules</a>
+      <a href="withslist.html"><i class="fas fa-user"></i> Whitelist</a>
+      <a href="#" class="active"><i class="fas fa-store"></i> Store</a>
+      
+    </nav>
+    <div class="discord" title="Join Discord"></div>
+  </header>
+
+  <div class="vip-off-container">
+    <div class="vip-off">VIP OFF</div>
+    <div class="vip-text">
+      <i class="fas fa-ban"></i>
+      <span>Store Disabled</span>
+      <i class="fas fa-lock"></i>
+      <span>Coming Soon</span>
+      <i class="fas fa-crown"></i>
+    </div>
+  </div>
+</body>
+</html>

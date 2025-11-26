@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prestige RP — Whitelist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin:0; padding:0; font-family:Inter, Arial, sans-serif; }
+body { background:#111; color:#fff; min-height:100vh; }
+
+/* NAV */
+.navbar { display:flex; justify-content:space-between; align-items:center; padding:14px 24px; background:rgba(20,20,20,0.11); backdrop-filter:blur(6px); border-bottom:1px solid #222; position:sticky; top:0; height:100px; }
+.logo-p{ height:60px; border-radius:20px; }
+.nav-links{ display:flex; gap:24px; flex:1; justify-content:center; }
+.nav-links a{ color:#fff; text-decoration:none; font-weight:600; padding:8px 12px; position:relative; transition:0.3s; }
+.nav-links a::after{ content:""; position:absolute; left:0; bottom:-4px; width:0%; height:2px; background:#ff6600; transition:0.3s; }
+.nav-links a:hover::after{ width:100%; } .nav-links a:hover .nav-links a.active{ color:#ff6600; }
+.discord{ width:34px; height:34px; background:url('[https://cdn.worldvectorlogo.com/logos/discord-6.svg](https://cdn.worldvectorlogo.com/logos/discord-6.svg)') center/contain no-repeat; cursor:pointer; transition:0.2s; }
+.discord:hover{ transform:scale(1.1); }
+
+/* CONTENT */
+.content{ max-width:1000px; margin:40px auto; padding:0 20px; }
+h1{text-align:center; color:#ff6600; font-size:42px; margin-bottom:20px;}
+.subtext{text-align:center; font-size:18px; color:#ccc; margin-bottom:30px;}
+
+.form-box{ background:#1a1a1a; padding:25px; border-radius:14px; border:1px solid #333; }
+label{ display:block; font-weight:600; margin-bottom:6px; color:#ff6600; }
+input, textarea, select{ width:100%; padding:12px; border-radius:10px; border:1px solid #333; background:#0f0f0f; color:#fff; margin-bottom:18px; font-size:15px; transition:0.3s; }
+input:focus, textarea:focus, select:focus{ border-color:#ff6600; outline:none; }
+textarea{ height:140px; resize:none; }
+
+button{ width:100%; background:#ff6600; border:none; padding:14px; color:#fff; border-radius:10px; font-size:18px; font-weight:700; cursor:pointer; transition:0.3s; }
+button:hover{ background:#ff8533; transform:translateY(-2px); }
+
+/* STATUS BOXES */
+.status-box{ margin-top:25px; padding:15px 20px; border-radius:12px; border:1px solid #444; display:flex; align-items:center; gap:12px; font-size:16px; justify-content:center; }
+.status-box i{ font-size:18px; transition:0.3s; }
+.status-pending i{ color:#ffa500; animation:spin 1.5s linear infinite; }
+.status-approved i{ color:#28a745; }
+.status-rejected i{ color:#dc3545; }
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+.closed-box{ text-align:center; margin-top:30px; color:#ff4d4d; font-size:18px; } </style>
+
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <img class="logo-p" src="96eEKEAAAABklEQVQDAFS328TM2QFzAAAAAElFTkSuQmCC.webp" alt="">
+  </div>
+  <nav class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="rules.html"><i class="fas fa-book"></i> Rules</a>
+    <a href="#" class="active"><i class="fas fa-user"></i> Whitelist</a>
+    <a href="store.html"><i class="fas fa-store"></i> Store</a>
+  </nav>
+  <div class="discord" title="Join Discord"></div>
+</header>
+
+<div class="content">
+  <h1>Whitelist Application</h1>
+  <p class="subtext">Fill out your application truthfully to join Prestige RP.</p>
+
+  <div class="form-box" id="formBox">
+    <label>Name Rp</label>
+    <input type="text" id="fullname">
+    <label>Serial</label>
+    <input type="text" id="ign">
+    <label>Age</label>
+    <input type="number" id="age">
+    <label>Discord Username</label>
+    <input type="text" id="discord">
+    <label>Story Rp</label>
+    <textarea id="reason"></textarea>
+    <button id="submitBtn">Submit Application</button>
+  </div>
+
+  <div id="statusBox" class="status-box" style="display:none;"></div>
+  <div id="closedBox" class="closed-box" style="display:none;">Whitelist is currently <b>Closed</b>.</div>
+</div>
+
+<script>
+const API_URL = "https://691ddd66d58e64bf0d37ffaf.mockapi.io/apply";
+const submitBtn = document.getElementById("submitBtn");
+const statusBox = document.getElementById("statusBox");
+const formBox = document.getElementById("formBox");
+const closedBox = document.getElementById("closedBox");
+
+// Submit new application
+async function submitApplication(){
+  const fullname = document.getElementById("fullname").value.trim();
+  const ign = document.getElementById("ign").value.trim();
+  const age = document.getElementById("age").value.trim();
+  const discord = document.getElementById("discord").value.trim();
+  const reason = document.getElementById("reason").value.trim();
+  if(!fullname || !ign || !age || !discord || !reason) return alert("Please fill all fields.");
+
+  try{
+    const res = await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({fullname, ign, age, discord, reason, status:"pending"})
+    });
+    const data = await res.json();
+    localStorage.setItem("whitelistUserId", data.id);
+    showStatus("pending");
+  }catch(e){ console.error(e); alert("Failed to submit application."); }
+}
+
+// Show status
+function showStatus(status){
+  statusBox.style.display="flex";
+  formBox.style.display="none";
+  closedBox.style.display="none";
+  if(status==="pending"){
+    statusBox.className="status-box status-pending";
+    statusBox.innerHTML='<i class="fas fa-spinner"></i> Your application is <b>Pending</b>';
+  } else if(status==="approved"){
+    statusBox.className="status-box status-approved";
+    statusBox.innerHTML='<i class="fas fa-check"></i> Your application is <b>Approved</b>!';
+  } else if(status==="rejected"){
+    statusBox.className="status-box status-rejected";
+    statusBox.innerHTML='<i class="fas fa-times"></i> Your application is <b>Rejected</b>.';
+  }
+}
+
+// Check status live
+async function checkStatus(){
+  const userId = localStorage.getItem("whitelistUserId");
+  const whitelistOpen = localStorage.getItem("whitelistOpen")==="true";
+  if(!whitelistOpen){
+    formBox.style.display="none";
+    statusBox.style.display="none";
+    closedBox.style.display="block";
+    return;
+  }
+  if(!userId) return;
+  try{
+    const res = await fetch(`${API_URL}/${userId}`);
+    if(!res.ok) return;
+    const app = await res.json();
+    showStatus(app.status);
+  }catch(e){ console.error(e); }
+}
+
+submitBtn.addEventListener("click",submitApplication);
+setInterval(checkStatus,5000);
+window.addEventListener("load",checkStatus);
+</script>
+
+</body>
+</html>

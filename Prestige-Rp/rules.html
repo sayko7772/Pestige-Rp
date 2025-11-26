@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prestige RP — Rules</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(20, 20, 20, 0.11);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 100px;
+    }
+
+    .logo-p {
+      height: 60px;
+      border-radius: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      position: relative;
+      overflow: visible !important;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: #ff6600;
+      z-index: 2;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: #ff8533; }
+    .nav-links a.active { color: #ff6600; }
+
+    .discord {
+      width: 34px;
+      height: 34px;
+      background: url('https://cdn.worldvectorlogo.com/logos/discord-6.svg') center/contain no-repeat;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .discord:hover { transform: scale(1.1); }
+
+    /* PAGE CONTENT */
+    .content {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 40px;
+      color: #ff6600;
+    }
+
+    /* RULE BLOCKS */
+    .rule-box {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 25px;
+      border: 1px solid #333;
+      border-radius: 12px;
+      transition: 0.3s;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .rule-box:hover {
+      transform: translateY(-4px);
+      border-color: #ff6600;
+    }
+
+    .rule-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ff6600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rule-box p {
+      margin-bottom: 8px;
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="brand">
+      <img class="logo-p" src="96eEKEAAAABklEQVQDAFS328TM2QFzAAAAAElFTkSuQmCC.webp" alt="">
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="rules.html" class="active"><i class="fas fa-book"></i> Rules</a>
+      <a href="withslist.html"><i class="fas fa-user"></i> Whitelist</a>
+      <a href="store.html"><i class="fas fa-store"></i> Store</a>
+      
+    </nav>
+
+    <div class="discord" title="Join Discord"></div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <h1>Prestige RP — Rules</h1>
+
+    <!-- ROLEPLAY RULES -->
+    <div class="rule-box">
+      <div class="rule-title"><i class="fas fa-scroll"></i> Roleplay Rules</div>
+
+      <p><b>No MetaGaming:</b> Do not use information you learned outside the game in RP situations.</p>
+      <p><b>No PowerGaming:</b> Don’t force unrealistic actions or force other players to do things without consent.</p>
+      <p><b>FearRP:</b> Act as if your character values their life.</p>
+      <p><b>Value of Life:</b> Don’t act recklessly or suicidal without reason.</p>
+      <p><b>No RDM:</b> Killing players without RP reason.</p>
+      <p><b>No VDM:</b> Using vehicles to kill players without RP reason.</p>
+      <p><b>Proper Communication:</b> Separate IC and OOC.</p>
+      <p><b>Character Development:</b> Create logical, evolving characters.</p>
+      <p><b>No Mixing:</b> Don’t mix IC and OOC knowledge.</p>
+      <p><b>No Combat Logging:</b> Don’t leave the game to escape RP.</p>
+      <p><b>Character Consistency:</b> Stick to your character’s personality.</p>
+      <p><b>Backstory Respect:</b> Respect your character’s story.</p>
+      <p><b>No Unrealistic Behavior:</b> No superpowers or unrealistic actions.</p>
+      <p><b>Environment RP:</b> React realistically to weather & events.</p>
+      <p><b>Injury RP:</b> Roleplay injuries realistically.</p>
+      <p><b>Crime RP:</b> Crimes must have logical RP reasons.</p>
+      <p><b>Corruption RP:</b> Limited and realistic corruption.</p>
+      <p><b>No Stream Sniping:</b> Do not gain advantage from streams.</p>
+      <p><b>No Exploiting:</b> Don’t abuse glitches.</p>
+      <p><b>Voice RP:</b> Use a realistic voice.</p>
+    </div>
+
+    <!-- ROBBERY RULES -->
+
+    <div class="rule-box">
+      <div class="rule-title"><i class="fas fa-store"></i> Shop Robbery Rules</div>
+
+      <p>Minimum PD Online: <b>4</b></p>
+      <p>Criminals: <b>3–5</b></p>
+      <p>Hostages: <b>2</b></p>
+      <p>Criminal Vehicles: <b>1</b></p>
+      <p>Cooldown: <b>24h</b></p>
+      <p>1 negotiator – others stay inside.</p>
+      <p>Weapons allowed: <b>All Guns</b></p>
+      <p>Reward: <b>Money</b></p>
+    </div>
+
+    <div class="rule-box">
+      <div class="rule-title"><i class="fas fa-building-columns"></i> Fleeca Bank Robbery</div>
+
+      <p>Minimum PD Online: <b>5</b></p>
+      <p>Criminals: <b>4–6</b></p>
+      <p>Hostages: <b>3</b></p>
+      <p>Criminal Vehicles: <b>2</b></p>
+      <p>Cooldown: <b>48h</b></p>
+      <p>1 negotiator – others stay inside.</p>
+      <p>Weapons allowed: <b>All Guns</b></p>
+      <p>Reward: <b>Higher money than shop</b></p>
+    </div>
+
+    <div class="rule-box">
+      <div class="rule-title"><i class="fas fa-gun"></i> Ammunation Robbery</div>
+
+      <p>Minimum PD Online: <b>6</b></p>
+      <p>Criminals: <b>5–7</b></p>
+      <p>Hostages: <b>4</b></p>
+      <p>Criminal Vehicles: <b>2</b></p>
+      <p>Cooldown: <b>72h</b></p>
+      <p>1 negotiator – others stay inside.</p>
+      <p>Weapons allowed: <b>All Guns</b></p>
+      <p>Reward: <b>Ammo – Glock chance</b></p>
+    </div>
+
+  </div>
+</body>
+</html>

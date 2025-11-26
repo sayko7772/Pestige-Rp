@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prestige RP — Landing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    body {
+      font-family: Inter, Arial, sans-serif;
+      
+      color: #fff;
+      min-height: 100vh;
+      overflow: auto;
+    }
+    /* Background image with flowing animation */
+    .background {
+      position: fixed;
+      inset: 0;
+      background: url('d459846925aecaab17527ff37a724b7a743d332d6c873b7ff6fb7750c4cdbe48.jpg') center center / cover no-repeat;
+      z-index: -2;
+      animation: flowBackground 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes flowBackground {
+      0% {
+        background-position: center center;
+        transform: scale(1);
+      }
+      50% {
+        background-position: center top;
+        transform: scale(1.05);
+      }
+      100% {
+        background-position: center bottom;
+        transform: scale(1);
+      }
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.507);;
+      z-index: -1;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(20, 20, 20, 0.11);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 100px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: #ff6600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: #ff6600;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ff8533;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #ff6600;
+    }
+
+    .discord {
+      width: 34px;
+      height: 34px;
+      background: url('https://cdn.worldvectorlogo.com/logos/discord-6.svg') center/contain no-repeat;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .discord:hover {
+      transform: scale(1.1);
+    }
+
+    /* Content */
+    .content {
+      padding: 100px 24px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .content h1 {
+      font-size: 48px;
+      color: #ff6600;
+      margin-bottom: 16px;
+    }
+
+    .content p {
+      font-size: 18px;
+      color: #ddd;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .content h1 {
+        font-size: 36px;
+      }
+      .content p {
+        font-size: 16px;
+      }
+    }
+
+    .logo-p {
+      height: 60px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <header class="navbar">
+    <div class="brand">
+      <img class="logo-p" src="96eEKEAAAABklEQVQDAFS328TM2QFzAAAAAElFTkSuQmCC.webp" alt="">
+    </div>
+    <nav class="nav-links">
+      <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+      <a href="rules.html"><i class="fas fa-book"></i> Rules</a>
+      <a href="withslist.html"><i class="fas fa-user"></i> Whitelist</a>
+      <a href="store.html"><i class="fas fa-store"></i> Store</a>  
+      
+    </nav>
+    <div class="discord" title="Join Discord"></div>
+  </header>
+
+  <div class="content">
+    <h1>Welcome to Prestige RP</h1>
+    <p>Immerse yourself in a unique roleplay experience with our community.</p>
+  </div>
+</body>
+</html>
